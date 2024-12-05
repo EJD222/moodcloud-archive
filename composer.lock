@@ -4,7 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
     "content-hash": "0bcf2c5e4549219ea907bcca18b7bb28",
+=======
+    "content-hash": "010fc791cf2aadab45aac3c3fad138a3",
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
     "packages": [
         {
             "name": "brick/math",
@@ -1831,6 +1835,7 @@
         },
         {
             "name": "livewire/livewire",
+<<<<<<< HEAD
             "version": "v3.5.16",
             "source": {
                 "type": "git",
@@ -1841,6 +1846,18 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/livewire/livewire/zipball/0b842088d716cadaf9d94fc4f096bc688db29d65",
                 "reference": "0b842088d716cadaf9d94fc4f096bc688db29d65",
+=======
+            "version": "v3.5.15",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/livewire/livewire.git",
+                "reference": "11b54c56a135a4eb7e2dd0fd1d8d884af462597a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/livewire/livewire/zipball/11b54c56a135a4eb7e2dd0fd1d8d884af462597a",
+                "reference": "11b54c56a135a4eb7e2dd0fd1d8d884af462597a",
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
                 "shasum": ""
             },
             "require": {
@@ -1895,7 +1912,11 @@
             "description": "A front-end framework for Laravel.",
             "support": {
                 "issues": "https://github.com/livewire/livewire/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/livewire/livewire/tree/v3.5.16"
+=======
+                "source": "https://github.com/livewire/livewire/tree/v3.5.15"
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             },
             "funding": [
                 {
@@ -1903,7 +1924,11 @@
                     "type": "github"
                 }
             ],
+<<<<<<< HEAD
             "time": "2024-12-02T15:57:58+00:00"
+=======
+            "time": "2024-11-29T15:49:18+00:00"
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
         },
         {
             "name": "livewire/volt",
@@ -2480,6 +2505,7 @@
             "time": "2024-11-21T10:39:51+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "phpoffice/math",
             "version": "0.2.0",
             "source": {
@@ -2641,6 +2667,8 @@
             "time": "2024-08-30T18:03:42+00:00"
         },
         {
+=======
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             "name": "phpoption/phpoption",
             "version": "1.9.3",
             "source": {
@@ -3432,6 +3460,7 @@
             "time": "2024-04-27T21:32:50+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "smalot/pdfparser",
             "version": "v2.11.0",
             "source": {
@@ -3483,6 +3512,8 @@
             "time": "2024-08-16T06:48:03+00:00"
         },
         {
+=======
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             "name": "symfony/clock",
             "version": "v7.2.0",
             "source": {
@@ -6435,6 +6466,7 @@
             "time": "2024-11-27T15:42:28+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "laravel/ui",
             "version": "v4.6.0",
             "source": {
@@ -6498,6 +6530,8 @@
             "time": "2024-11-21T15:06:41+00:00"
         },
         {
+=======
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             "name": "mockery/mockery",
             "version": "1.6.12",
             "source": {

@@ -10,6 +10,7 @@ $logout = function (Logout $logout) {
 
 ?>
 
+<<<<<<< HEAD
 <nav class="navbar navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
@@ -73,6 +74,44 @@ $logout = function (Logout $logout) {
                     </a>
                 </li> -->
                 
+=======
+<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
+    <!-- Primary Navigation Menu -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex">
+                <!-- Logo -->
+                <div class="shrink-0 flex items-center">
+                    <a href="{{ route('dashboard') }}" wire:navigate>
+                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+
+                    <!-- Only show the following links if the user is authenticated -->
+                    @auth
+                        <x-nav-link :href="route('about')" :active="request()->routeIs('about')" wire:navigate>
+                            {{ __('About') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('contact-us')" :active="request()->routeIs('contact-us')" wire:navigate>
+                            {{ __('Contact Us') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('sentiment-analysis')" :active="request()->routeIs('sentiment-analysis')" wire:navigate>
+                            {{ __('Sentiment Analysis') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('history-index')" :active="request()->routeIs('history-index')" wire:navigate>
+                            {{ __('Sentiment History') }}
+                        </x-nav-link>
+                    @endauth
+                </div>
+            </div>
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">

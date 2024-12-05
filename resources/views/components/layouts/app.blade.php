@@ -11,12 +11,17 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
+<<<<<<< HEAD
         <!-- Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/app.scss'])
 
         <!-- CSS Files -->
         <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
         <link href="{{ asset('css/bootstrap-icons.css') }}" rel="stylesheet">
+=======
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">

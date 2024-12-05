@@ -5,9 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\SentimentHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+<<<<<<< HEAD
 use PhpOffice\PhpWord\IOFactory;
 use Log;
 
+=======
+use Illuminate\Support\Facades\Log;
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
 
 class SentimentController extends Controller
 {
@@ -91,6 +95,7 @@ class SentimentController extends Controller
     {
         Log::info('Audio upload process started.');
 
+<<<<<<< HEAD
         // Validate the uploaded audio file
         $request->validate([
             'audioFile' => 'required|mimes:mp3,wav,ogg|max:10240',
@@ -99,12 +104,30 @@ class SentimentController extends Controller
         if ($request->hasFile('audioFile')) {
             try {
                 // Save the uploaded audio file
+=======
+        // Validate the audio file
+        try {
+            $request->validate([
+                'audioFile' => 'required|mimes:mp3,wav,ogg|max:10240',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Log::error('Validation failed: ' . $e->getMessage());
+            return redirect()->route('sentiment-analysis')->with('error', 'Invalid file uploaded. Please upload a valid audio file.');
+        }
+
+        if ($request->hasFile('audioFile')) {
+            Log::info('Audio file detected in the request.');
+
+            try {
+                // Define the directory and ensure it exists
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
                 $directory = storage_path('app/audio_files');
                 if (!is_dir($directory)) {
                     mkdir($directory, 0755, true);
                     Log::info('Created audio_files directory at: ' . $directory);
                 }
 
+<<<<<<< HEAD
                 $fileName = uniqid() . '.' . $request->file('audioFile')->getClientOriginalExtension();
                 $filePath = $request->file('audioFile')->move($directory, $fileName);
                 Log::info('Audio file saved at: ' . $filePath);
@@ -159,23 +182,70 @@ class SentimentController extends Controller
 
         Log::error('No audio file uploaded.');
         return redirect()->route('sentiment-analysis')->with('error', 'No audio file uploaded.');
+=======
+                // Define the file name and full path
+                $fileName = uniqid() . '.' . $request->file('audioFile')->getClientOriginalExtension();
+                $fullPath = $directory . DIRECTORY_SEPARATOR . $fileName;
+
+                // Move the file to the directory
+                $request->file('audioFile')->move($directory, $fileName);
+                Log::info('Audio file moved to: ' . $fullPath);
+
+                // Verify the file exists
+                if (!file_exists($fullPath)) {
+                    Log::error('File missing after move: ' . $fullPath);
+                    return redirect()->route('sentiment-analysis')->with('error', 'File upload failed.');
+                }
+
+                // Proceed to transcription
+                $transcription = $this->transcribeAudio($fullPath);
+
+                if ($transcription) {
+                    Log::info('Transcription completed successfully.');
+                    // Directly call sentiment analysis with transcription
+                    return $this->analyzeTranscription($transcription);
+                } else {
+                    Log::error('Transcription process failed.');
+                    return redirect()->route('sentiment-analysis')->with('error', 'Failed to transcribe the audio file.');
+                }
+            } catch (\Exception $e) {
+                Log::error('Error during audio upload process: ' . $e->getMessage());
+                return redirect()->route('sentiment-analysis')->with('error', 'An unexpected error occurred during the upload process.');
+            }
+        } else {
+            Log::error('No audio file detected in the request.');
+            return redirect()->route('sentiment-analysis')->with('error', 'No audio file uploaded.');
+        }
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
     }
 
 
     private function transcribeAudio($filePath)
     {
         Log::info('Starting transcription process for file: ' . $filePath);
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
         try {
             // Path to the Vosk model
             $modelPath = storage_path('app/model/vosk_model/vosk-model-small-en-us-0.15');
             Log::info('Using Vosk model path: ' . $modelPath);
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             if (!is_dir($modelPath)) {
                 Log::error('Vosk model path does not exist or is not a directory: ' . $modelPath);
                 return null;
             }
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             // Build the transcription command
             $command = sprintf(
                 'python %s %s %s',
@@ -183,6 +253,7 @@ class SentimentController extends Controller
                 escapeshellarg($filePath),
                 escapeshellarg($modelPath)
             );
+<<<<<<< HEAD
         
             // Run the command and capture the output
             $output = shell_exec($command);
@@ -194,13 +265,30 @@ class SentimentController extends Controller
             // Decode the transcription result
             $response = json_decode($cleanedOutput, true);
         
+=======
+
+            // Run the command and capture the output
+            $output = shell_exec($command);
+            Log::info('Raw Transcription Output: ' . $output); // Log the raw output
+
+            // Remove "Transcription: " from the start of the output
+            $cleanedOutput = preg_replace('/^Transcription:\s*/', '', $output); // Remove any "Transcription: " text
+
+            // Decode the transcription result
+            $response = json_decode($cleanedOutput, true);
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             // Check for JSON errors
             if (json_last_error() !== JSON_ERROR_NONE) {
                 Log::error('JSON Decoding Error: ' . json_last_error_msg());
             } else {
                 Log::info('Decoded Transcription Response: ' . json_encode($response));
             }
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
             // If transcription is successful, return the text
             if (isset($response['text']) && !empty(trim($response['text']))) {
                 Log::info('Transcribed Text: ' . $response['text']);
@@ -267,6 +355,7 @@ class SentimentController extends Controller
 
         return null;
     }
+<<<<<<< HEAD
 
     private function extractTextFromDocument($filePath)
     {
@@ -370,3 +459,6 @@ class SentimentController extends Controller
         return redirect()->route('sentiment-analysis')->with('error', 'No document uploaded.');
     }  
 }
+=======
+}
+>>>>>>> 3ef48af861dba66df1e809b0131f2268db28d981
